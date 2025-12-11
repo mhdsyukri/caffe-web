@@ -1,0 +1,36 @@
+-- Buat table admin
+create table admin(
+	id int auto_increment primary key,
+    username varchar(50) not null,
+    pass varchar(255)
+);
+
+-- Buat table produk
+create table product(
+	id int auto_increment primary key,
+	nama varchar(50) not null,
+    deskripsi text,
+    harga int,
+    gambar varchar(255),
+    kategory enum('Coffee', 'Dessert', 'Snacks')
+ );
+ 
+-- Buat table pesanan
+create table pesanan(
+	id int auto_increment primary key,
+    nama_cust varchar(50) not null,
+    no_table int,
+    tgl_ord datetime default current_timestamp,
+    status enum('Belum dibayar', 'Sudah dibayar', 'Sukses') default 'Belum dibayar'
+);
+
+-- Buat table detail pesanan
+create table detail_pesanan(
+    id int auto_increment primary key,
+    id_ord int,
+    id_prod int,
+    jumlah int,
+    total int,
+    foreign key (id_ord) references pesanan(id),
+    foreign key (id_prod) references product(id)
+);
